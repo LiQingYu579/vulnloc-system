@@ -1,0 +1,9 @@
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+.pytest_cache/
+pytest-tmp-*/
+storage/
+vulnloc_dev.db
+pasrank_smoke_build/

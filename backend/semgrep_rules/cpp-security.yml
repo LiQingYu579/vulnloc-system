@@ -1,0 +1,52 @@
+rules:
+  - id: vulnloc.c.security.dangerous-strcpy
+    message: strcpy 可能造成缓冲区越界，存在潜在风险，建议人工审计。
+    severity: WARNING
+    languages: [c, cpp]
+    pattern: strcpy(...)
+    metadata: {canonical_rule_id: vulnloc.c.security.dangerous-strcpy, category: security, technology: [c, cpp], confidence: HIGH, cwe: ["CWE-120"], references: []}
+  - id: vulnloc.c.security.dangerous-strcat
+    message: strcat 缺少目标容量信息，存在潜在风险，建议人工审计。
+    severity: WARNING
+    languages: [c, cpp]
+    pattern: strcat(...)
+    metadata: {canonical_rule_id: vulnloc.c.security.dangerous-strcat, category: security, technology: [c, cpp], confidence: MEDIUM, cwe: ["CWE-120"], references: []}
+  - id: vulnloc.c.security.dangerous-sprintf
+    message: sprintf 可能产生越界写入，存在潜在风险，建议人工审计。
+    severity: WARNING
+    languages: [c, cpp]
+    pattern: sprintf(...)
+    metadata: {canonical_rule_id: vulnloc.c.security.dangerous-sprintf, category: security, technology: [c, cpp], confidence: MEDIUM, cwe: ["CWE-120"], references: []}
+  - id: vulnloc.c.security.dangerous-gets
+    message: gets 无法限制输入长度，具有明显潜在风险，建议人工审计。
+    severity: ERROR
+    languages: [c, cpp]
+    pattern: gets(...)
+    metadata: {canonical_rule_id: vulnloc.c.security.dangerous-gets, category: security, technology: [c, cpp], confidence: HIGH, cwe: ["CWE-242"], references: []}
+  - id: vulnloc.c.security.dangerous-system
+    message: system 执行外部命令，存在命令注入潜在风险，建议人工审计。
+    severity: ERROR
+    languages: [c, cpp]
+    pattern: system(...)
+    metadata: {canonical_rule_id: vulnloc.c.security.dangerous-system, category: security, technology: [c, cpp], confidence: HIGH, cwe: ["CWE-78"], references: []}
+  - id: vulnloc.c.security.dangerous-popen
+    message: popen 启动外部命令，存在命令注入潜在风险，建议人工审计。
+    severity: ERROR
+    languages: [c, cpp]
+    pattern: popen(...)
+    metadata: {canonical_rule_id: vulnloc.c.security.dangerous-popen, category: security, technology: [c, cpp], confidence: HIGH, cwe: ["CWE-78"], references: []}
+  - id: vulnloc.c.security.unbounded-scanf
+    message: scanf/sscanf 的字符串输入可能缺少长度约束，存在潜在风险，建议人工审计。
+    severity: INFO
+    languages: [c, cpp]
+    patterns:
+      - pattern-either:
+          - pattern: scanf(...)
+          - pattern: sscanf(...)
+    metadata: {canonical_rule_id: vulnloc.c.security.unbounded-scanf, category: security, technology: [c, cpp], confidence: LOW, cwe: ["CWE-120"], references: []}
+  - id: vulnloc.c.security.review-memcpy-length
+    message: memcpy 长度参数需要结合目标容量确认，建议人工审计潜在风险。
+    severity: INFO
+    languages: [c, cpp]
+    pattern: memcpy(...)
+    metadata: {canonical_rule_id: vulnloc.c.security.review-memcpy-length, category: security, technology: [c, cpp], confidence: LOW, cwe: ["CWE-120"], references: []}
